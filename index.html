@@ -11,7 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="brand/assets/logo/sweetlabs-favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="brand/assets/logo/sweetlabs-favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
     --night: #0A1428;
@@ -163,11 +165,12 @@
     place-items: center;
     isolation: isolate;
     aspect-ratio: 1.16;
-    color: var(--paper);
+    color: var(--night);
+    border: 1px solid var(--moon);
     background:
-      linear-gradient(rgb(217 216 211 / 9%) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(217 216 211 / 9%) 1px, transparent 1px),
-      radial-gradient(ellipse at center, var(--orbit), var(--night) 82%);
+      linear-gradient(rgb(10 20 40 / 5%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(10 20 40 / 5%) 1px, transparent 1px),
+      #fff;
     background-size: 32px 32px, 32px 32px, auto;
     background-position: center;
   }
@@ -176,7 +179,7 @@
     z-index: -1;
     width: 72%;
     height: 38%;
-    border: 1px solid rgb(217 216 211 / 34%);
+    border: 1px solid rgb(10 20 40 / 22%);
     border-radius: 50%;
   }
   .gyro-1 { transform: rotate(-32deg); }
@@ -184,7 +187,7 @@
   .gyro-3 { width: 65%; height: 75%; }
   .gyro-core {
     padding: 14px;
-    background: radial-gradient(ellipse at center, var(--orbit) 30%, transparent 72%);
+    background: radial-gradient(ellipse at center, #fff 45%, transparent 72%);
     text-align: center;
   }
   .gyro-core-num {
@@ -198,27 +201,27 @@
     text-transform: uppercase;
   }
 
-  .numbers { background: var(--orbit); color: var(--paper); }
-  .numbers .label { color: var(--moon); }
+  .numbers { color: var(--night); background: #fff; border-block: 1px solid var(--moon); }
+  .numbers .label { color: var(--soil); }
   .numbers-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: 48px;
-    border-bottom: 1px solid rgb(217 216 211 / 38%);
+    border-bottom: 1px solid var(--moon);
   }
   .stat {
     padding: 22px clamp(10px, 2.2vw, 32px) 26px;
-    border-top: 1px solid rgb(217 216 211 / 38%);
+    border-top: 1px solid var(--moon);
   }
-  .stat:not(:nth-child(4n + 1)) { border-inline-start: 1px solid rgb(217 216 211 / 38%); }
+  .stat:not(:nth-child(4n + 1)) { border-inline-start: 1px solid var(--moon); }
   .stat-num {
-    color: var(--starlight);
+    color: var(--night);
     font: 300 clamp(2.2rem, 4.45vw, 4.25rem)/1.15 var(--display);
     letter-spacing: -.045em;
     white-space: nowrap;
   }
-  .stat-word { color: var(--paper); font-family: var(--body); }
-  .stat-num-unit { margin-inline-start: .06em; font-size: .47em; }
+  .stat-word { color: var(--night); font-family: var(--body); }
+  .stat-num-unit { margin-inline-start: .06em; font-size: .47em; color: var(--starlight); }
   .stat-label { margin-top: 9px; font-size: .92rem; line-height: 1.65; }
 
   .field { padding-block: clamp(34px, 6vw, 84px); border-bottom: 1px solid var(--moon); }
@@ -281,9 +284,10 @@
     width: 100%;
     min-height: 46px;
     padding: 10px 12px;
-    border: 1px solid rgb(217 216 211 / 55%);
+    border: 0;
+    border-bottom: 1px solid rgb(217 216 211 / 40%);
     border-radius: 0;
-    background: var(--orbit);
+    background: rgb(244 243 239 / 4%);
     color: var(--paper);
   }
   .form-field textarea { resize: vertical; }
