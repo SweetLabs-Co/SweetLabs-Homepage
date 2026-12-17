@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SweetLabs Brand Guidelines</title>
+<meta name="description" content="스윗랩스 브랜드 가이드라인. 로고, 심볼, 색, 글씨체, 파트너 표기, 현장 사진, 갤러리." />
+<meta property="og:title" content="SweetLabs Brand Guidelines" />
+<link rel="icon" href="assets/logo/sweetlabs-favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&family=Jost:wght@300;400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* 브랜드 정본 값. 남색·아이보리 두 색과 그 투명도만 쓴다. */
+  :root {
+    --navy: #0A1428;
+    --navy-2: #111C33;
+    --ivory: #F4F3EF;
+    --paper: #EAE8E2;
+    --dim-d: rgba(244, 243, 239, 0.76);
+    --dim-l: rgba(10, 20, 40, 0.75);
+    --line-d: rgba(244, 243, 239, 0.14);
+    --line-l: rgba(10, 20, 40, 0.14);
+    --display: "Jost", "Noto Sans KR", sans-serif;
+    --body: "Noto Sans KR", -apple-system, sans-serif;
+    --pad: clamp(16px, 5vw, 80px);
+    --max: 1280px;
+    --header-height: 64px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+  body { background: var(--ivory); color: var(--navy); font-family: var(--body); font-weight: 300; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  /* 상단 */
+  .top { position: fixed; inset: 0 0 auto 0; min-height: 64px; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); background: rgba(244, 243, 239, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-l); }
+  .top img { height: 24px; }
+  .top nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(12px, 2vw, 28px); font-size: 13px; }
+  .top nav a { display: grid; align-items: center; min-height: 32px; border-bottom: 2px solid transparent; text-decoration: none; white-space: nowrap; color: var(--dim-l); }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--navy); }
+  .top nav a[aria-current] { border-bottom-color: currentColor; }
+  @media (max-width: 900px) {
+    :root { --header-height: 112px; }
+    .top { flex-direction: column; gap: 4px; padding: 12px var(--pad) 5px; }
+  }
+
+  /* 본문 틀 */
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  section { padding: clamp(96px, 12vw, 168px) 0; }
+  section.dark { background: var(--navy); color: var(--ivory); }
+  .eyebrow { font-size: 13px; color: var(--dim-l); margin-bottom: 20px; }
+  .dark .eyebrow { color: var(--dim-d); }
+  h2 { font-family: var(--display); font-weight: 300; font-size: clamp(36px, 5vw, 68px); line-height: 1.08; letter-spacing: 0.01em; }
+  .lead { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.85; max-width: 44ch; margin-top: 28px; color: var(--dim-l); }
+  .dark .lead { color: var(--dim-d); }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+  @media (max-width: 900px) { .head { grid-template-columns: 1fr; } }
+  .row { display: grid; gap: 2px; margin-top: 64px; }
+  .c2 { grid-template-columns: repeat(2, 1fr); }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) { .c2, .c3, .c4 { grid-template-columns: 1fr; } }
+  .plate { position: relative; min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 56px 32px; overflow: hidden; }
+  .plate.d { background: var(--navy); }
+  .plate.d2 { background: var(--navy-2); }
+  .plate.l { background: var(--paper); }
+  .plate img { max-height: 200px; width: auto; }
+  .plate .cap { position: absolute; left: 22px; bottom: 18px; font-size: 12px; }
+  .plate.d .cap, .plate.d2 .cap { color: var(--ivory); }
+  .logo-assets .plate { padding-bottom: 80px; }
+  .logo-assets .cap { right: 22px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; }
+  .logo-assets .cap a { display: inline-flex; align-items: center; min-height: 32px; white-space: nowrap; text-underline-offset: 3px; }
+  .btn { display: inline-flex; gap: 10px; align-items: center; margin-top: 32px; padding: 13px 22px; border: 1px solid currentColor; border-radius: 999px; font-size: 13px; text-decoration: none; }
+  .btn:hover { background: var(--navy); color: var(--ivory); }
+  .dark .btn:hover { background: var(--ivory); color: var(--navy); }
+
+  /* 아이디어(첫 화면) */
+  .idea { position: relative; height: 100vh; min-height: 640px; background: var(--navy) url("assets/img/hero.jpg") center / cover no-repeat; color: var(--ivory); display: flex; align-items: flex-end; padding: 0 0 72px; }
+  .idea::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 36%, rgba(10,20,40,.84) 72%); }
+  .idea .wrap { position: relative; width: 100%; }
+  .idea h1 { font-family: var(--display); font-weight: 300; font-size: clamp(44px, 7vw, 104px); line-height: 1.02; }
+  .idea p { margin-top: 24px; font-size: clamp(15px, 1.3vw, 18px); color: var(--dim-d); max-width: 40ch; line-height: 1.8; }
+  @media (max-width: 600px) {
+    .idea { height: auto; min-height: 100svh; background-size: contain; background-position: center var(--header-height); padding: calc(var(--header-height) + 56.25vw + 32px) 0 56px; }
+    .idea::before { display: none; }
+  }
+
+  /* 하지 말 것: 대각선 한 줄 */
+  .dont::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - .5px), rgba(10,20,40,.35) 50%, transparent calc(50% + .5px)); pointer-events: none; }
+  .dont img { max-height: 120px; }
+
+  /* 심볼 해부 */
+  .anat { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: 64px; }
+  @media (max-width: 900px) { .anat { grid-template-columns: 1fr; } }
+  .anat svg { width: 100%; height: auto; }
+  .parts { list-style: none; display: grid; gap: 28px; }
+  .parts li { padding-top: 20px; border-top: 1px solid var(--line-d); }
+  .parts b { display: block; font-family: var(--display); font-weight: 400; font-size: 20px; margin-bottom: 6px; }
+  .parts span { font-size: 15px; line-height: 1.75; color: var(--dim-d); }
+
+  /* 색 */
+  .chip { min-height: 300px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 0; text-align: left; font: inherit; }
+  .chip b { font-family: var(--display); font-weight: 300; font-size: 26px; }
+  .chip span { font-size: 13px; line-height: 1.8; }
+  .chip em { font-style: normal; font-size: 12px; }
+  .chip:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+
+  /* 글씨 */
+  .spec { padding: 44px 0; border-top: 1px solid var(--line-l); display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: baseline; }
+  @media (max-width: 900px) { .spec { grid-template-columns: 1fr; } }
+  .spec small { font-size: 13px; color: var(--dim-l); line-height: 1.7; }
+  .spec .big { font-family: var(--display); font-weight: 300; font-size: clamp(20px, 6vw, 88px); letter-spacing: 0.32em; overflow-wrap: anywhere; }
+  .spec .ko { font-weight: 300; font-size: clamp(26px, 3vw, 40px); line-height: 1.4; }
+  .spec .glyph { font-family: var(--display); font-weight: 300; font-size: 20px; letter-spacing: .12em; color: var(--dim-l); margin-top: 14px; word-break: break-all; }
+
+  /* 파트너 */
+  .partner { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 40px); width: 100%; }
+  .partner img { width: min(50%, 211px); height: auto; }
+  .partner .bar { width: 1px; height: 56px; background: currentColor; opacity: .5; }
+  .partner .p { font-family: var(--display); font-weight: 300; letter-spacing: .18em; font-size: clamp(12px, 2vw, 18px); border: 1px dashed currentColor; padding: 12px clamp(8px, 1.5vw, 22px); color: inherit; }
+  .plate.l .partner { color: var(--navy); }
+
+  /* 현장 사진 */
+  .field { display: grid; grid-template-columns: 2fr 1fr; gap: 2px; margin-top: 64px; }
+  .field figure { position: relative; overflow: hidden; }
+  .field img { width: 100%; height: 100%; object-fit: cover; }
+  .field .tall { grid-row: span 2; }
+  .field .tall img { aspect-ratio: 3 / 2; }
+  .field figcaption, .sub figcaption { position: absolute; left: 18px; bottom: 14px; padding: 4px 8px; font-size: 12px; color: var(--ivory); background: rgba(10, 20, 40, .86); }
+  .sub figure { position: relative; }
+  .sub img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (max-width: 900px) {
+    .field { grid-template-columns: 1fr; }
+    .field .tall { grid-row: auto; }
+    .field img, .field .tall img, .sub img { height: auto; aspect-ratio: auto; object-fit: contain; }
+  }
+
+  /* 갤러리 */
+  .carousel { margin-top: 64px; }
+  .gal { overflow: hidden; touch-action: pan-y pinch-zoom; }
+  .track { display: flex; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .slide { flex: 0 0 100%; min-width: 0; }
+  .slide img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--navy-2); }
+  .slide figcaption { margin-top: 12px; font-size: 13px; color: var(--ivory); }
+  .ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 13px; color: var(--dim-d); }
+  .ctrl button { background: none; border: 1px solid var(--dim-d); color: var(--ivory); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+  .ctrl button:hover { border-color: var(--ivory); }
+
+  .inq { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+  .inq a.mail { font-family: var(--display); font-weight: 300; font-size: clamp(24px, 4vw, 52px); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+  footer { padding: 32px var(--pad); font-size: 12px; color: var(--dim-d); background: var(--navy); border-top: 1px solid var(--line-d); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .toast { position: fixed; z-index: 60; left: 50%; bottom: 32px; transform: translateX(-50%); background: var(--navy); color: var(--ivory); padding: 10px 18px; border-radius: 999px; font-size: 13px; text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .track, .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../"><img src="assets/logo/sweetlabs-horizontal-light.svg" alt="스윗랩스 홈" /></a>
+  <nav aria-label="브랜드 가이드 목차">
+    <a href="#idea" aria-current="location">Idea</a>
+    <a href="#logo">Logo</a><a href="#symbol">Symbol</a><a href="#color">Color</a><a href="#typeface">Typeface</a>
+    <a href="#partnership">Partnership</a><a href="#field">Field</a><a href="#gallery">Gallery</a>
+    <a href="#inquiries">Brand Inquiries</a>
+  </nav>
+</header>
+
+<main>
+<!-- 아이디어 -->
+<section id="idea" class="idea">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--dim-d)">The Idea Behind SweetLabs</div>
+    <h1>From Field<br>to Value</h1>
+    <p>기술로 산업의 가치를 바꾼다. 현장에서 확인한 것을 이론보다 먼저 믿습니다.</p>
+  </div>
+</section>
+
+<!-- 로고 -->
+<section id="logo">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Logo</div><h2>One orbit,<br>three forms.</h2></div>
+      <div>
+        <p class="lead">스윗랩스 로고는 엠블럼과 워드마크로 이루어집니다. 기본은 가로형이고, 자리에 따라 로고만 또는 합친 형을 씁니다. 모양과 비율은 바꾸지 않습니다.</p>
+        <a class="btn" href="assets/sweetlabs-logo-kit.zip" download>로고 전체 다운로드 (ZIP) ↓</a>
+      </div>
+    </div>
+    <div class="row c2 logo-assets">
+      <div class="plate l"><img src="assets/logo/sweetlabs-horizontal-light.svg" alt="스윗랩스 가로형 · 밝은 바탕" style="max-height:110px" /><span class="cap"><span>가로형 · 밝은 바탕</span><a href="assets/logo/sweetlabs-horizontal-light.svg" download aria-label="가로형 · 밝은 바탕 SVG 다운로드">SVG ↓</a></span></div>
+      <div class="plate d"><img src="assets/logo/sweetlabs-horizontal-dark.svg" alt="스윗랩스 가로형 · 어두운 바탕" style="max-height:110px" /><span class="cap"><span>가로형 · 어두운 바탕</span><a href="assets/logo/sweetlabs-horizontal-dark.svg" download aria-label="가로형 · 어두운 바탕 SVG 다운로드">SVG ↓</a></span></div>
+    </div>
+    <div class="row c4 logo-assets" style="margin-top:2px">
+      <div class="plate l"><img src="assets/logo/sweetlabs-emblem-light.svg" alt="스윗랩스 로고만 · 밝은 바탕" style="max-height:150px" /><span class="cap"><span>로고만 · 밝은 바탕</span><a href="assets/logo/sweetlabs-emblem-light.svg" download aria-label="로고만 · 밝은 바탕 SVG 다운로드">SVG ↓</a></span></div>
+      <div class="plate d"><img src="assets/logo/sweetlabs-emblem-dark.svg" alt="스윗랩스 로고만 · 어두운 바탕" style="max-height:150px" /><span class="cap"><span>로고만 · 어두운 바탕</span><a href="assets/logo/sweetlabs-emblem-dark.svg" download aria-label="로고만 · 어두운 바탕 SVG 다운로드">SVG ↓</a></span></div>
+      <div class="plate l"><img src="assets/logo/sweetlabs-stacked-light.svg" alt="스윗랩스 합친 형 · 밝은 바탕" style="max-height:190px" /><span class="cap"><span>합친 형 · 밝은 바탕</span><a href="assets/logo/sweetlabs-stacked-light.svg" download aria-label="합친 형 · 밝은 바탕 SVG 다운로드">SVG ↓</a></span></div>
+      <div class="plate d"><img src="assets/logo/sweetlabs-stacked-dark.svg" alt="스윗랩스 합친 형 · 어두운 바탕" style="max-height:190px" /><span class="cap"><span>합친 형 · 어두운 바탕</span><a href="assets/logo/sweetlabs-stacked-dark.svg" download aria-label="합친 형 · 어두운 바탕 SVG 다운로드">SVG ↓</a></span></div>
+    </div>
+    <div class="row c4 logo-assets" style="margin-top:2px">
+      <div class="plate d2" style="min-height:240px"><img src="assets/logo/sweetlabs-appicon.svg" alt="스윗랩스 앱 아이콘" style="max-height:110px" /><span class="cap"><span>앱 아이콘</span><a href="assets/logo/sweetlabs-appicon.svg" download aria-label="앱 아이콘 SVG 다운로드">SVG ↓</a></span></div>
+      <div class="plate d2" style="min-height:240px"><img src="assets/logo/sweetlabs-favicon.svg" alt="스윗랩스 파비콘 · 32px 이하" style="max-height:44px" /><span class="cap"><span>파비콘 · 32px 이하</span><a href="assets/logo/sweetlabs-favicon.svg" download aria-label="파비콘 · 32px 이하 SVG 다운로드">SVG ↓</a></span></div>
+      <div class="plate l" style="min-height:240px"><img src="assets/logo/sweetlabs-wordmark-light.svg" alt="스윗랩스 워드마크" style="max-height:44px" /><span class="cap"><span>워드마크</span><a href="assets/logo/sweetlabs-wordmark-light.svg" download aria-label="워드마크 · 밝은 바탕 SVG 다운로드">밝은 바탕 SVG ↓</a><a href="assets/logo/sweetlabs-wordmark-dark.svg" download aria-label="워드마크 · 어두운 바탕 SVG 다운로드">어두운 바탕 SVG ↓</a></span></div>
+      <div class="plate l" style="min-height:240px"><img src="assets/logo/sweetlabs-horizontal-light.svg" alt="" style="max-height:28px" /><span class="cap">최소 높이 28px</span></div>
+    </div>
+    <p class="eyebrow" style="margin-top:72px">Don'ts</p>
+    <div class="row c4" style="margin-top:0">
+      <div class="plate l dont"><img src="assets/logo/sweetlabs-emblem-light.svg" alt="" style="filter:drop-shadow(5px 7px 5px rgba(0,0,0,.45))" /><span class="cap">효과·질감을 넣지 않는다</span></div>
+      <div class="plate l dont"><img src="assets/logo/sweetlabs-emblem-light.svg" alt="" style="transform:scaleX(1.45)" /><span class="cap">늘이거나 누르지 않는다</span></div>
+      <div class="plate l dont"><img src="assets/logo/sweetlabs-emblem-light.svg" alt="" style="transform:rotate(90deg)" /><span class="cap">돌리지 않는다</span></div>
+      <div class="plate l dont"><img src="assets/logo/sweetlabs-emblem-light.svg" alt="" style="max-height:none;height:340px;transform:translateX(45%)" /><span class="cap">자르지 않는다</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 심볼 -->
+<section id="symbol" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Symbol</div><h2>The circle<br>breaks.</h2></div>
+      <p class="lead">오래도록 궤도는 완벽한 원이라고 믿었습니다. 케플러는 관측 기록과 이론 사이의 작은 어긋남을 버리지 않았고, 거기서 실제 궤도인 타원을 찾았습니다. 엠블럼은 그 순간을 그립니다.</p>
+    </div>
+    <div class="anat">
+      <svg viewBox="-150 -150 300 300" role="img" aria-label="엠블럼 구조도">
+        <g stroke="#F4F3EF" fill="none" opacity=".22" stroke-width=".5">
+          <line x1="-140" y1="0" x2="140" y2="0" /><line x1="0" y1="-140" x2="0" y2="140" />
+          <line x1="-120" y1="100.7" x2="120" y2="-100.7" stroke-dasharray="3 3" />
+        </g>
+        <circle r="100" fill="none" stroke="#F4F3EF" stroke-width="1.5" stroke-dasharray="0.01 3.4" stroke-linecap="round" opacity=".8" />
+        <ellipse rx="107" ry="84" transform="rotate(-40)" fill="none" stroke="#F4F3EF" stroke-width="1.1" />
+        <path d="M81.97,-81.78 L84.05,-70.86 L94.97,-68.78 L84.05,-66.70 L81.97,-55.78 L79.89,-66.70 L68.97,-68.78 L79.89,-70.86 Z" fill="#F4F3EF" />
+        <g font-family="Jost, sans-serif" font-size="7" fill="#F4F3EF" opacity=".6">
+          <text x="-138" y="-6">r 100</text>
+          <text x="-96" y="96" transform="rotate(-40 -96 96)">a 107 · b 84 · −40°</text>
+          <text x="98" y="-74">star</text>
+        </g>
+      </svg>
+      <ul class="parts">
+        <li><b>Circle</b><span>점선 원. 지금까지의 이론과 관행.</span></li>
+        <li><b>Orbit</b><span>타원. 현장에서 확인한 실제 궤도. 원 반지름 대비 장축 1.07, 단축 0.84, 기울기 −40°.</span></li>
+        <li><b>Star</b><span>둘이 가장 멀리 갈라지는 곳. 기술이 가치를 바꾸는 지점. 빛은 이 별 하나뿐이고 가운데는 비워 둡니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 색 -->
+<section id="color">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Color</div><h2>Night, paper<br>and starlight.</h2></div>
+      <p class="lead">밤과 종이의 대비 위에, 달빛 회색·현장의 흙빛·궤도의 청색을 곁들이고, 별빛 하나로 강조합니다. 여섯 가지 색. 별빛은 화면의 5% 안에서만 씁니다. 색을 누르면 값이 복사됩니다.</p>
+    </div>
+    <div class="row c2">
+      <button type="button" class="chip" style="background:#0A1428;color:#F4F3EF" data-copy="#0A1428" aria-label="Night #0A1428 복사"><b>Night</b><span>HEX #0A1428<br>RGB 10 20 40</span><em>주 색 · 어두운 바탕 · 글자</em></button>
+      <button type="button" class="chip" style="background:#F4F3EF;color:#0A1428;box-shadow:inset 0 0 0 1px var(--dim-l)" data-copy="#F4F3EF" aria-label="Paper #F4F3EF 복사"><b>Paper</b><span>HEX #F4F3EF<br>RGB 244 243 239</span><em>주 색 · 밝은 바탕 · 글자</em></button>
+    </div>
+    <div class="row c4" style="margin-top:2px">
+      <button type="button" class="chip" style="min-height:140px;background:#D9D8D3;color:#0A1428" data-copy="#D9D8D3" aria-label="Moon Gray #D9D8D3 복사"><span>Moon Gray · #D9D8D3<br>RGB 217 216 211</span><em>면 구분 · 선</em></button>
+      <button type="button" class="chip" style="min-height:140px;background:#7B6A58;color:#F4F3EF" data-copy="#7B6A58" aria-label="Field Soil #7B6A58 복사"><span>Field Soil · #7B6A58<br>RGB 123 106 88</span><em>현장 · 사람 · 따뜻한 보조</em></button>
+      <button type="button" class="chip" style="min-height:140px;background:#24355E;color:#F4F3EF" data-copy="#24355E" aria-label="Orbit Blue #24355E 복사"><span>Orbit Blue · #24355E<br>RGB 36 53 94</span><em>시스템 · 도표 · 어두운 면 구분</em></button>
+      <button type="button" class="chip" style="min-height:140px;background:#D2A24C;color:#0A1428" data-copy="#D2A24C" aria-label="Starlight #D2A24C 복사"><span>Starlight · #D2A24C<br>RGB 210 162 76</span><em>강조 하나 · 별 · 핵심 숫자 (5% 이하)</em></button>
+    </div>
+  </div>
+</section>
+
+<!-- 글씨 -->
+<section id="typeface">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Typeface</div><h2>Thin<br>and wide.</h2></div>
+      <p class="lead">영문은 Jost Light를 넓은 자간으로, 국문은 Noto Sans KR Light로 씁니다. 발표 자료의 표지와 장 제목만 Belleza로 씁니다. 굵기는 가늘게, 문장은 짧게. 세 글꼴 모두 무료(SIL OFL 1.1)입니다.</p>
+    </div>
+    <div style="margin-top:64px">
+      <div class="spec"><small>Jost Light<br>워드마크·영문 헤드라인<br>자간 0.32em</small><div><div class="big">SWEETLABS</div><div class="glyph">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div></div></div>
+      <div class="spec"><small>Belleza<br>발표 표지·장 제목 (영문만)</small><div><div style="font-family:Belleza,serif;font-size:56px;line-height:1.05">Company<br>Introduction 2027</div></div></div>
+      <div class="spec"><small>Noto Sans KR Light<br>국문 헤드라인</small><div class="ko">기술로 산업의 가치를 바꾼다.</div></div>
+      <div class="spec" style="border-bottom:1px solid var(--line-l)"><small>Noto Sans KR Light<br>본문 17 / 30</small><div style="font-size:17px;line-height:1.85;max-width:52ch">현장 데이터를 이론보다 먼저 믿습니다. 숫자는 현장에서 확인한 것만 쓰고, 꾸밈말 대신 장면을 씁니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 파트너십 -->
+<section id="partnership" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Partnership</div><h2>Side<br>by side.</h2></div>
+      <p class="lead">다른 회사와 나란히 쓸 때는 가로형을 쓰고, 세로 선 하나로 나눕니다. 두 로고의 높이를 맞추고, 사이 간격은 엠블럼 지름만큼 둡니다.</p>
+    </div>
+    <div class="row c2">
+      <div class="plate d" style="min-height:300px"><div class="partner" style="color:var(--ivory)"><img src="assets/logo/sweetlabs-horizontal-dark.svg" alt="스윗랩스 가로형 로고" /><span class="bar"></span><span class="p">PARTNER</span></div><span class="cap">어두운 바탕</span></div>
+      <div class="plate l" style="min-height:300px"><div class="partner"><img src="assets/logo/sweetlabs-horizontal-light.svg" alt="스윗랩스 가로형 로고" /><span class="bar"></span><span class="p">PARTNER</span></div><span class="cap">밝은 바탕</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 현장 -->
+<section id="field">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Field</div><h2>Real people,<br>real floor.</h2></div>
+      <p class="lead">현장 사진은 연출하지 않습니다. 실제 공장에서 일하는 사람과 설비를 그대로 담습니다. 위생복, 포장 라인, 검사 화면까지.</p>
+    </div>
+    <div class="field">
+      <figure class="tall"><img src="assets/img/press-packline.jpg" alt="성남 공장 샐러드 포장 라인에서 위생복을 입은 작업자들이 샐러드를 담는 모습" loading="lazy" /><figcaption>샐러드 포장 라인</figcaption></figure>
+      <figure><img src="assets/img/press-sealing.jpg" alt="자동 포장기에서 샐러드 트레이를 실링하는 공정" loading="lazy" /><figcaption>트레이 실링</figcaption></figure>
+      <figure><img src="assets/img/field-vision.jpg" alt="위생복 입은 작업자가 포장 라인 위 모니터에서 샐러드 라벨 비전 검사 화면을 보는 모습" loading="lazy" /><figcaption>라벨 비전 검사</figcaption></figure>
+    </div>
+    <div class="row c3 sub" style="margin-top:2px">
+      <figure><img src="assets/img/press-plant.jpg" alt="(주)스윗밸런스랩 성남 생산공장 외관" loading="lazy" /><figcaption>성남 생산공장</figcaption></figure>
+      <figure><img src="assets/img/field-tablet.jpg" alt="위생복 장갑을 낀 손이 채소 라인 옆에서 태블릿을 확인하는 모습" loading="lazy" /><figcaption>데이터로 보는 라인</figcaption></figure>
+      <figure><img src="assets/img/field-cleanroom.jpg" alt="위생복을 입은 두 사람이 유리벽 클린룸 복도를 걷는 모습" loading="lazy" /><figcaption>클린룸</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 갤러리 -->
+<section id="gallery" class="dark">
+  <div class="wrap">
+    <div class="eyebrow">Gallery</div><h2>In the world.</h2>
+    <div class="carousel" role="region" aria-label="브랜드 적용 사례" aria-roledescription="캐러셀" tabindex="0">
+      <div class="gal">
+        <div class="track" id="gallery-track">
+          <figure class="slide"><img src="assets/img/signage.jpg" alt="벽면에 설치한 스윗랩스 로고" /><figcaption>사무실 사인</figcaption></figure>
+          <figure class="slide" aria-hidden="true"><img src="assets/img/card.jpg" alt="남색과 아이보리 명함에 적용한 스윗랩스 로고" /><figcaption>명함</figcaption></figure>
+          <figure class="slide" aria-hidden="true"><img src="assets/img/stationery.jpg" alt="스윗랩스 로고를 배치한 종이와 문구류" /><figcaption>레터헤드·봉투·노트</figcaption></figure>
+          <figure class="slide" aria-hidden="true"><img src="assets/img/web.jpg" alt="스윗랩스 웹사이트의 화면 예시" /><figcaption>웹사이트</figcaption></figure>
+          <figure class="slide" aria-hidden="true"><img src="assets/img/deck.jpg" alt="남색 바탕에 스윗랩스 로고를 넣은 프레젠테이션 표지" /><figcaption>발표 표지</figcaption></figure>
+          <figure class="slide" aria-hidden="true"><img src="assets/img/goods.jpg" alt="스윗랩스 로고를 적용한 브랜드 제품" /><figcaption>굿즈</figcaption></figure>
+        </div>
+      </div>
+      <div class="ctrl">
+        <span id="count" role="status">1 / 6</span>
+        <span><button type="button" id="prev" aria-label="이전 갤러리 이미지" aria-controls="gallery-track">←</button> <button type="button" id="next" aria-label="다음 갤러리 이미지" aria-controls="gallery-track">→</button></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 문의 -->
+<section id="inquiries" class="dark" style="padding-top:0">
+  <div class="wrap inq">
+    <div><h2 class="eyebrow" style="font:inherit;font-size:13px">Brand Inquiries</h2><a class="mail" href="mailto:sales@sweetlabs.co.kr">sales@sweetlabs.co.kr</a></div>
+    <a class="btn" href="assets/sweetlabs-logo-kit.zip" download>로고 전체 다운로드 (ZIP) ↓</a>
+  </div>
+</section>
+</main>
+
+<footer><span>SweetLabs Brand Guidelines · 정본은 이 페이지와 brand/assets</span><a href="../">sweetlabs 홈</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  (function () {
+    const header = document.querySelector('.top');
+    const links = Array.from(header.querySelectorAll('nav a'));
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    let current = links[0];
+
+    function updateCurrentSection() {
+      const readingLine = header.offsetHeight + 24;
+      let active = links[0];
+      for (let index = 1; index < sections.length; index++) {
+        if (sections[index].getBoundingClientRect().top > readingLine) break;
+        active = links[index];
+      }
+      const page = document.documentElement;
+      if (window.scrollY > 0 && page.scrollHeight - window.scrollY - window.innerHeight <= 2) {
+        active = links[links.length - 1];
+      }
+      if (active === current) return;
+      current.removeAttribute('aria-current');
+      active.setAttribute('aria-current', 'location');
+      current = active;
+    }
+
+    function updateHeader() {
+      document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+      updateCurrentSection();
+    }
+
+    new ResizeObserver(updateHeader).observe(header);
+    window.addEventListener('scroll', updateCurrentSection, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+  })();
+
+  (function () {
+    const carousel = document.querySelector('.carousel');
+    const viewport = carousel.querySelector('.gal');
+    const track = carousel.querySelector('.track');
+    const slides = track.children;
+    const count = document.getElementById('count');
+    let index = 0;
+    let touchStart;
+
+    function move(step) {
+      slides[index].setAttribute('aria-hidden', 'true');
+      index = (index + step + slides.length) % slides.length;
+      slides[index].removeAttribute('aria-hidden');
+      track.style.transform = 'translateX(' + (-100 * index) + '%)';
+      count.textContent = (index + 1) + ' / ' + slides.length;
+    }
+
+    document.getElementById('prev').addEventListener('click', () => move(-1));
+    document.getElementById('next').addEventListener('click', () => move(1));
+    carousel.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
+    viewport.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      touchStart = event;
+      viewport.setPointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('pointercancel', () => { touchStart = undefined; });
+    viewport.addEventListener('pointerup', event => {
+      if (!touchStart || touchStart.pointerId !== event.pointerId) return;
+      const dx = event.clientX - touchStart.clientX;
+      const dy = event.clientY - touchStart.clientY;
+      touchStart = undefined;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+    });
+  })();
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.readOnly = true;
+        field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        } finally {
+          field.remove();
+          button.focus({ preventScroll: true });
+        }
+      }
+      toast.textContent = copied ? value + ' 복사됨' : value + ' 복사 실패';
+      toast.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('on'), 1800);
+    });
+  });
+</script>
+</body>
+</html>

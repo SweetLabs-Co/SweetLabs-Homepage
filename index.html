@@ -110,7 +110,7 @@
 
   @media (max-width: 768px) {
     nav { padding: 0 20px; }
-    .nav-links { display: none; }
+    .nav-links li:not(.nav-brand) { display: none; }
   }
 
   /* ====== SECTION BASE ====== */
@@ -838,6 +838,7 @@
     <li><a href="#numbers">Validation</a></li>
     <li><a href="#ecosystem">Ecosystem</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="nav-brand"><a href="brand/">Brand</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Talk to us</a>
 </nav>
