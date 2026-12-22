@@ -93,6 +93,16 @@
     letter-spacing: .055em;
   }
   .nav-links a { display: block; padding-block: 12px; }
+  .nav-sub { position: relative; }
+  .sub-menu {
+    position: absolute; top: 100%; left: -14px; min-width: 150px;
+    padding: 6px 14px; background: var(--paper); border: 1px solid var(--moon);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  }
+  .sub-menu a { padding-block: 9px; white-space: nowrap; }
+  .sub-menu li + li { border-top: 1px solid var(--moon); }
+  .nav-sub:hover .sub-menu, .nav-sub:focus-within .sub-menu { opacity: 1; visibility: visible; transform: none; }
   .nav-brand {
     padding-inline-start: clamp(16px, 2.5vw, 36px);
     border-inline-start: 1px solid var(--moon);
@@ -389,7 +399,12 @@
   <nav class="section-inner" aria-label="주 메뉴">
     <a href="#top" class="nav-logo"><img src="brand/assets/logo/sweetlabs-horizontal-light.svg" width="641" height="170" alt="SweetLabs"></a>
     <ul class="nav-links">
-      <li><a href="#compass">COMPASS OS</a></li>
+      <li class="nav-sub"><a href="#compass" aria-haspopup="true">COMPASS OS</a>
+        <ul class="sub-menu" aria-label="COMPASS OS">
+          <li><a href="#compass">Overview</a></li>
+          <li><a href="compass-os/brand/">Brand</a></li>
+        </ul>
+      </li>
       <li><a href="#numbers">Validation</a></li>
       <li><a href="#ecosystem">Ecosystem</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -619,6 +634,7 @@
       <h4>Product</h4>
       <ul>
         <li><a href="#compass">COMPASS OS</a></li>
+        <li><a href="compass-os/brand/">COMPASS OS Brand</a></li>
         <li><a href="#compass">COMPASS Capital</a></li>
         <li><a href="#numbers">Validation</a></li>
       </ul>
