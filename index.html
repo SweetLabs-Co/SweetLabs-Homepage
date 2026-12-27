@@ -92,10 +92,11 @@
     font: 400 .86rem/1.25 var(--display);
     letter-spacing: .055em;
   }
-  .nav-links a { display: block; padding-block: 12px; }
+  .nav-links a, .nav-links button { display: block; padding-block: 12px; }
+  .nav-links button { padding-inline: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
   .nav-sub { position: relative; }
   .sub-menu {
-    position: absolute; top: 100%; left: -14px; min-width: 150px;
+    position: absolute; top: 100%; right: 0; min-width: 150px;
     padding: 6px 14px; background: var(--paper); border: 1px solid var(--moon);
     opacity: 0; visibility: hidden; transform: translateY(-4px);
     transition: opacity .18s ease, transform .18s ease, visibility .18s;
@@ -399,16 +400,16 @@
   <nav class="section-inner" aria-label="주 메뉴">
     <a href="#top" class="nav-logo"><img src="brand/assets/logo/sweetlabs-horizontal-light.svg" width="641" height="170" alt="SweetLabs"></a>
     <ul class="nav-links">
-      <li class="nav-sub"><a href="#compass" aria-haspopup="true">COMPASS OS</a>
-        <ul class="sub-menu" aria-label="COMPASS OS">
-          <li><a href="#compass">Overview</a></li>
-          <li><a href="compass-os/brand/">Brand</a></li>
-        </ul>
-      </li>
+      <li><a href="#compass">COMPASS OS</a></li>
       <li><a href="#numbers">Validation</a></li>
       <li><a href="#ecosystem">Ecosystem</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="nav-brand"><a href="brand/" target="_blank" rel="noopener">Brand</a></li>
+      <li class="nav-brand nav-sub"><button type="button" aria-haspopup="true">Brand</button>
+        <ul class="sub-menu" aria-label="Brand">
+          <li><a href="brand/">SweetLabs</a></li>
+          <li><a href="compass-os/brand/">COMPASS OS</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </header>
@@ -425,7 +426,6 @@
       ERP의 종말, 자율형 OS로의 구조적 전환.
     </p>
     <div class="hero-actions">
-      <a href="#compass" class="btn btn-primary">Discover COMPASS OS</a>
       <a href="#contact" class="btn btn-ghost">Contact</a>
     </div>
   </div>
